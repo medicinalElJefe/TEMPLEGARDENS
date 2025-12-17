@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#120018"/>
+  <title>The Temple Garden</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    :root{
+      --bg0:#05020A; --bg1:#1A0030; --ink:#F4F0FF;
+      --muted:rgba(244,240,255,.74);
+      --card:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.14);
+      --shadow: 0 14px 38px rgba(0,0,0,.35);
+      --r:18px;
+      --good:#8BFFB0; --warn:#FFE08B; --bad:#FF8BB0;
+      --a:#A85FFF; --b:#FF6EC7; --c:#78FFDD;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-rounded, system-ui, -apple-system, "SF Pro Rounded", "SF Pro Display", Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 900px at 20% 10%, #2A0070 0%, rgba(42,0,112,.22) 42%, rgba(0,0,0,0) 62%),
+        radial-gradient(1000px 800px at 85% 20%, #7B00A8 0%, rgba(123,0,168,.16) 38%, rgba(0,0,0,0) 64%),
+        linear-gradient(180deg, var(--bg1), var(--bg0));
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+      padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom) 14px;
+    }
+    .wrap{max-width:560px;margin:0 auto;padding:16px 0 30px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{
+      width:44px;height:44px;border-radius:14px;position:relative;overflow:hidden;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), rgba(255,255,255,.04) 52%, rgba(0,0,0,0) 58%),
+        conic-gradient(from 200deg, rgba(168,95,255,.92), rgba(255,110,199,.92), rgba(120,255,221,.88), rgba(168,95,255,.92));
+      box-shadow:var(--shadow);
+    }
+    .logo:after{content:"";position:absolute;inset:-50%;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.18), rgba(255,255,255,0) 58%);
+      animation: drift 9s ease-in-out infinite;
+    }
+    @keyframes drift{0%{transform:translate(-10%,-10%)}50%{transform:translate(10%,12%)}100%{transform:translate(-10%,-10%)}}
+    h1{font-size:20px;margin:0;letter-spacing:.2px}
+    .sub{font-size:12px;color:var(--muted);margin-top:2px}
+    .pill{font-size:12px;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--stroke);
+      display:flex;align-items:center;gap:8px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 18px rgba(139,255,176,.45)}
+    .grid{display:grid;gap:12px}
+    .card{
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .titleRow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .titleRow h2{font-size:14px;margin:0}
+    .hint{font-size:12px;color:var(--muted)}
+    .btnRow{display:flex;flex-wrap:wrap;gap:10px}
+    button{
+      appearance:none;border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: .15px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.20);
+      transition: transform .08s ease, background .15s ease, border-color .15s ease, outline-color .15s ease;
+      user-select:none;
+      touch-action: manipulation;
+    }
+    button:active{transform: scale(.98)}
+    button.sel{background: rgba(255,255,255,.14);border-color: rgba(255,255,255,.30);outline: 2px solid rgba(170,110,255,.26)}
+    .big{
+      width:100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 16px;
+      background: linear-gradient(135deg, rgba(168,95,255,.28), rgba(255,110,199,.22), rgba(120,255,221,.18));
+      border-color: rgba(255,255,255,.28);
+    }
+    .row2{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+    .mini{font-size:12px;padding:10px 12px;border-radius:12px;background: rgba(255,255,255,.05)}
+    .status{font-size:12px;color:var(--muted);line-height:1.35;margin-top:10px}
+    .meter{height:10px;border-radius:999px;background: rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);overflow:hidden;margin-top:8px}
+    .bar{height:100%;width:20%;background: linear-gradient(90deg, rgba(120,255,221,.85), rgba(168,95,255,.85), rgba(255,110,199,.85))}
+    audio{width:100%;margin-top:10px}
+    canvas{width:100%;height:160px;border-radius:16px;border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.10)}
+    .footer{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
+    .linkish{color:rgba(255,255,255,.86);text-decoration:underline;text-decoration-color:rgba(255,255,255,.25)}
+    .modalWrap{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;padding:18px}
+    .modal{width:min(560px,100%);background:rgba(20,6,30,.92);border:1px solid rgba(255,255,255,.16);
+      border-radius:18px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.5);backdrop-filter: blur(12px)}
+    .modal h3{margin:0 0 10px 0;font-size:14px}
+    .hist{max-height:44vh;overflow:auto;border-radius:14px;border:1px solid rgba(255,255,255,.10)}
+    .histItem{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:10px}
+    .histItem:last-child{border-bottom:none}
+    .small{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>The Temple Garden</h1>
+        <div class="sub">Presets-only • 188 locked • offline PWA</div>
+      </div>
+    </div>
+    <div class="pill" title="Core enforces anchor triad (2,4,9) and UV.">
+      <span class="dot"></span>188 LOCKED
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <div class="titleRow"><h2>Pick a vibe</h2><div class="hint">one tap</div></div>
+      <div class="btnRow" id="modes">
+        <button data-mode="repair">🌿 Repair</button>
+        <button data-mode="focus">🜁 Focus</button>
+        <button data-mode="euphoria">✨ Euphoria</button>
+      </div>
+      <div class="status">Repair = deeper rest • Focus = clear mind • Euphoria = bright pleasure (still safe & coherence-bounded)</div>
+    </section>
+
+    <section class="card">
+      <div class="titleRow"><h2>Choose a theme</h2><div class="hint">texture only</div></div>
+      <div class="btnRow" id="themes">
+        <button data-theme="ultraviolet_temple">🟣 Ultraviolet Temple</button>
+        <button data-theme="neon_desert">🏜️ Neon Desert</button>
+        <button data-theme="midnight_rain">🌧️ Midnight Rain</button>
+        <button data-theme="solar_drift">☀️ Solar Drift</button>
+        <button data-theme="obsidian_silence">⚫ Obsidian Silence</button>
+        <button data-theme="aurora_circuit">🟦 Aurora Circuit</button>
+      </div>
+      <div class="status">Themes change feel, not structure.</div>
+    </section>
+
+    <section class="card">
+      <div class="titleRow"><h2>Duration</h2><div class="hint">quick wins</div></div>
+      <div class="btnRow" id="minutes">
+        <button data-min="5">5 min</button>
+        <button data-min="9">9 min</button>
+        <button data-min="12">12 min</button>
+        <button data-min="20">20 min</button>
+      </div>
+      <div class="status">Tip: 9 min is the sweet spot most days.</div>
+    </section>
+
+    <section class="card">
+      <div class="titleRow"><h2>Temple Field</h2><div class="hint">alive & coherent</div></div>
+      <canvas id="field" width="560" height="160" aria-label="Temple Field visualization"></canvas>
+      <div class="status">The field is tied to your session’s structure (triads + packets + silence).</div>
+    </section>
+
+    <section class="card">
+      <div class="titleRow"><h2>Generate</h2><div class="hint">offline render</div></div>
+      <button class="big" id="go">🌸 Generate & Play</button>
+      <div class="row2">
+        <button class="mini" id="download" disabled>⬇️ Download WAV</button>
+        <button class="mini" id="share" disabled>📤 Share</button>
+        <button class="mini" id="historyBtn">📚 History</button>
+        <button class="mini" id="savePreset">💾 Save preset</button>
+      </div>
+      <div class="status" id="logLine">Ready.</div>
+      <div class="meter" aria-hidden="true"><div class="bar" id="bar"></div></div>
+      <audio id="player" controls></audio>
+      <div class="footer">Safari → Share → <span class="linkish" id="installHint">Add to Home Screen</span> (offline after first load)</div>
+    </section>
+  </div>
+</div>
+
+<div class="modalWrap" id="modalWrap" role="dialog" aria-modal="true" aria-label="History">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+      <h3>Session History</h3>
+      <button class="mini" id="closeModal">Close</button>
+    </div>
+    <div class="hist" id="histList"></div>
+    <div class="small" style="margin-top:8px;">History is stored only on your device.</div>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="ui.js"></script>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+</script>
+</body>
+</html>
